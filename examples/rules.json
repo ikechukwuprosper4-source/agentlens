@@ -1,0 +1,5 @@
+{
+  "required_events": ["run_started", "model_call", "tool_call", "run_finished"],
+  "max_errors": 0,
+  "output_contains": ["hello from AgentLens"]
+}

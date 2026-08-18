@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.coverage
+.pytest_cache/
+demo_trace.jsonl
+*.trace.jsonl
+.DS_Store

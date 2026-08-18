@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentlens"
+version = "0.1.0"
+description = "Local-first observability and evaluation toolkit for AI agents"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Prosper Ikechukwu"}]
+license = {text = "MIT"}
+keywords = ["ai-agents", "llm", "agent-observability", "llm-evaluation", "local-first", "privacy", "developer-tools"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Software Development :: Testing"]
+dependencies = []
+
+[project.scripts]
+agentlens = "agentlens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentlens*"]
