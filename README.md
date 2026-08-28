@@ -1,6 +1,8 @@
 # AgentLens
 
-**Local-first observability and evaluation for AI agents.**
+[![CI](https://github.com/MavitanLabs/agentlens/actions/workflows/ci.yml/badge.svg)](https://github.com/MavitanLabs/agentlens/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Local-first observability and deterministic evaluation for AI agents.**
 
 AgentLens helps you understand what an AI agent actually did: which steps ran, which tools were called, how long a run took, where it failed, and whether it satisfied transparent evaluation rules. Traces stay on your machine unless you choose to share them.
 
@@ -24,13 +26,14 @@ The first release is intentionally deterministic. It does not call a model, exec
 ## Quick start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/agentlens.git
+git clone https://github.com/MavitanLabs/agentlens.git
 cd agentlens
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python examples/quickstart.py
 agentlens show demo_trace.jsonl
+agentlens validate demo_trace.jsonl
 agentlens evaluate demo_trace.jsonl examples/rules.json
 ```
 
@@ -99,10 +102,24 @@ AgentLens is local-first, not automatically private. Trace files may contain pro
 
 AgentLens does not execute commands found in traces and does not upload data. Treat traces as sensitive user-controlled files and apply your own retention, access-control, and encryption policies where appropriate.
 
+## Ecosystem
+
+AgentLens is the flagship project in the Mavitan Labs local-first agent-tooling ecosystem:
+
+- [TraceForge](https://github.com/MavitanLabs/traceforge): generate and validate trace fixtures.
+- [AgentReplay](https://github.com/MavitanLabs/agentreplay): inspect recorded runs without executing tools.
+- [EvalKit](https://github.com/MavitanLabs/evalkit): run dataset-backed evaluations.
+- [PromptLedger](https://github.com/MavitanLabs/promptledger): version prompts locally.
+- [ToolSentry](https://github.com/MavitanLabs/toolsentry): audit tool-call policies.
+- [RedactKit](https://github.com/MavitanLabs/redactkit): redact common secrets and personal data.
+- [ContextMeter](https://github.com/MavitanLabs/contextmeter): estimate context budgets offline.
+- [AgentBench](https://github.com/MavitanLabs/agentbench): benchmark trace-level metrics.
+
 ## Development
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest -v tests/test_agentlens.py
+python -m compileall -q agentlens tests
 ```
 
 The test suite is designed to run without network access, model credentials, or third-party services.
@@ -118,7 +135,7 @@ The test suite is designed to run without network access, model credentials, or 
 
 ## Contributing
 
-Focused pull requests are welcome. Please include tests, document behavior changes, and avoid adding network calls or data collection without a clear opt-in design.
+Focused pull requests are welcome. Good entry points include schema validation, trace fixtures, redaction tests, run comparison, and documentation. Please include tests, document behavior changes, and avoid adding network calls or data collection without a clear opt-in design.
 
 ## License
 

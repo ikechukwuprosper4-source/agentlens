@@ -1,9 +1,12 @@
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 from agentlens import TraceRecorder, evaluate, read_events, redact_text
+from agentlens.cli import main
 
 
 class AgentLensTests(unittest.TestCase):
@@ -41,6 +44,16 @@ class AgentLensTests(unittest.TestCase):
         self.assertNotIn("secret-value", result)
         self.assertNotIn("sk-12345678901234567890", result)
         self.assertIn("REDACTED", result)
+
+    def test_validate_command(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "trace.jsonl"
+            path.write_text(json.dumps({"event": "run_started", "run_id": "r"}) + "\n", encoding="utf-8")
+            output = io.StringIO()
+            with redirect_stdout(output):
+                code = main(["validate", str(path)])
+            self.assertEqual(code, 0)
+            self.assertIn('"valid": true', output.getvalue())
 
 
 if __name__ == "__main__":
